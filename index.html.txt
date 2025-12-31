@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>🎆 Bonne Année 🎆</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #ffcc70, #ff8177);
+    text-align: center;
+    color: #2b2b2b;
+    overflow: hidden;
+}
+
+.container {
+    padding: 40px;
+}
+
+input, button {
+    padding: 12px;
+    font-size: 16px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #2b2b2b;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.poeme {
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 18px;
+}
+
+/* Confettis */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div id="entree">
+    <h2>🎊 Bienvenue 🎊</h2>
+    <p>Entre ton nom pour commencer la fête :</p>
+    <input type="text" id="nom" placeholder="Ton nom">
+    <br>
+    <button onclick="valider()">🎆 Entrer 🎆</button>
+</div>
+
+<div id="message" class="hidden">
+    <h1 id="titre"></h1>
+
+    <div class="poeme" id="poeme"></div>
+
+    <br><br>
+    <a id="whatsapp" target="_blank">
+        <button>📱 Partager sur WhatsApp</button>
+    </a>
+</div>
+
+</div>
+
+<script>
+function valider() {
+    let nom = document.getElementById("nom").value.trim();
+    if (nom === "") {
+        alert("Entre ton nom 🙂");
+        return;
+    }
+
+    document.getElementById("entree").classList.add("hidden");
+    document.getElementById("message").classList.remove("hidden");
+
+    document.getElementById("music").play();
+
+    document.getElementById("titre").innerText =
+        "🎉 Bonne et Heureuse Année " + nom + " 🎉";
+
+    document.getElementById("poeme").innerText =
+        `✨ ${nom},  
+Que cette nouvelle année t’ouvre les portes du bonheur,  
+Qu’elle remplisse tes jours de paix,  
+Tes efforts de réussite,  
+Et ton cœur de joie.  
+Bonne année à toi ! ✨`;
+
+    let texte = `🎉 Bonne et Heureuse Année ${nom} 🎉
+Que la santé, la paix et la réussite t’accompagnent toute l’année ✨`;
+
+    document.getElementById("whatsapp").href =
+        "https://wa.me/?text=" + encodeURIComponent(texte);
+
+    lancerConfettis();
+}
+
+function lancerConfettis() {
+    for (let i = 0; i < 150; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration =
+            2 + Math.random() * 3 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
